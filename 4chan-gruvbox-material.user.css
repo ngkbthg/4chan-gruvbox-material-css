@@ -1,0 +1,498 @@
+/* ==UserStyle==
+@name           4chan - Gruvbox Material Medium (Green Accent)
+@namespace      github.com/ngkbthg/4chan-gruvbox-material-css
+@version        1.0.0
+@description    Gruvbox Material Dark Medium theme for 4chan / 4channel (boards, catalog, archive, homepage, native JS & 4chan X) with green accent (#a9b665).
+@author         ngkbthg
+@updateURL      https://raw.githubusercontent.com/ngkbthg/4chan-gruvbox-material-css/main/4chan-gruvbox-material.user.css
+@license        MIT
+==/UserStyle== */
+
+@-moz-document domain("4chan.org"), domain("4channel.org") {
+  :root {
+    /* Gruvbox Material Dark Medium Palette */
+    --gm-bg-dim: #1b1b1b;
+    --gm-bg0: #282828;
+    --gm-bg1: #32302f;
+    --gm-bg2: #3c3836;
+    --gm-bg3: #45403d;
+    --gm-bg4: #504945;
+
+    --gm-fg0: #d4be98;
+    --gm-fg1: #ddc7a1;
+    --gm-grey0: #7c6f64;
+    --gm-grey1: #928374;
+    --gm-grey2: #a89984;
+
+    --gm-green: #a9b665;
+    --gm-green-hover: #b8c474;
+    --gm-green-dim: #34381b;
+    --gm-aqua: #89b482;
+    --gm-yellow: #d8a657;
+    --gm-orange: #e78a4e;
+    --gm-red: #ea6962;
+    --gm-purple: #d3869b;
+    --gm-blue: #7daea3;
+
+    color-scheme: dark !important;
+    scrollbar-color: var(--gm-bg4) var(--gm-bg0);
+  }
+
+  /* Base Document (Kills Yotsuba/Burichan Top Gradient) */
+  html,
+  body {
+    background-color: var(--gm-bg0) !important;
+    background-image: none !important;
+    color: var(--gm-fg0) !important;
+  }
+
+  ::selection {
+    background: rgba(169, 182, 101, 0.35) !important;
+    color: var(--gm-fg1) !important;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--gm-bg0);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--gm-bg4);
+    border-radius: 5px;
+    border: 2px solid var(--gm-bg0);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--gm-grey0);
+  }
+
+  hr {
+    border: none !important;
+    border-top: 1px solid var(--gm-bg3) !important;
+  }
+
+  /* Links */
+  a,
+  a:visited {
+    color: var(--gm-green) !important;
+  }
+  a:hover {
+    color: var(--gm-fg1) !important;
+  }
+
+  /* Board Navigation & Banners */
+  div#boardNavDesktop,
+  div#boardNavDesktopFoot,
+  div#boardNavMobile {
+    background-color: var(--gm-bg1) !important;
+    border-color: var(--gm-bg3) !important;
+    color: var(--gm-grey1) !important;
+  }
+
+  div#boardNavDesktop a,
+  div#boardNavDesktopFoot a,
+  div#boardNavMobile a {
+    color: var(--gm-fg0) !important;
+  }
+
+  div#boardNavDesktop a:hover,
+  div#boardNavDesktopFoot a:hover,
+  div#boardNavMobile a:hover,
+  div#boardNavDesktop a.current {
+    color: var(--gm-green) !important;
+  }
+
+  div.boardBanner {
+    color: var(--gm-fg1) !important;
+  }
+
+  div.boardTitle {
+    color: var(--gm-green) !important;
+    text-shadow: none !important;
+  }
+
+  div.boardSubtitle,
+  div#globalMessage,
+  table#blotter {
+    color: var(--gm-grey2) !important;
+  }
+
+  table#blotter td {
+    border-color: var(--gm-bg3) !important;
+  }
+
+  /* Form Inputs & Buttons */
+  input[type="text"],
+  input[type="password"],
+  input[type="search"],
+  textarea,
+  select {
+    background-color: var(--gm-bg-dim) !important;
+    color: var(--gm-fg0) !important;
+    border: 1px solid var(--gm-bg3) !important;
+    outline: none !important;
+  }
+
+  input[type="text"]:focus,
+  input[type="password"]:focus,
+  input[type="search"]:focus,
+  textarea:focus,
+  select:focus {
+    border-color: var(--gm-green) !important;
+  }
+
+  input[type="submit"],
+  input[type="button"],
+  button {
+    background-color: var(--gm-bg2) !important;
+    color: var(--gm-fg0) !important;
+    border: 1px solid var(--gm-bg4) !important;
+    cursor: pointer;
+  }
+
+  input[type="submit"]:hover,
+  input[type="button"]:hover,
+  button:hover {
+    background-color: var(--gm-green) !important;
+    color: var(--gm-bg0) !important;
+    border-color: var(--gm-green) !important;
+  }
+
+  table.postForm > tbody > tr > td:first-child {
+    background-color: var(--gm-bg2) !important;
+    color: var(--gm-fg1) !important;
+    border: 1px solid var(--gm-bg3) !important;
+    font-weight: 700 !important;
+  }
+
+  #postFormError,
+  .warning {
+    background-color: rgba(234, 105, 98, 0.16) !important;
+    color: var(--gm-red) !important;
+    border: 1px solid var(--gm-red) !important;
+  }
+
+  /* Posts & Replies */
+  div.post.reply {
+    background-color: var(--gm-bg1) !important;
+    border: 1px solid var(--gm-bg3) !important;
+    border-right: 1px solid var(--gm-bg4) !important;
+    border-bottom: 1px solid var(--gm-bg4) !important;
+    color: var(--gm-fg0) !important;
+  }
+
+  div.post.reply.highlight,
+  div.post.reply:target,
+  .reply.qphl,
+  .opContainer.qphl {
+    background-color: var(--gm-green-dim) !important;
+    border-color: var(--gm-green) !important;
+  }
+
+  div.sideArrows {
+    color: var(--gm-bg4) !important;
+  }
+
+  /* Post Metadata */
+  span.subject,
+  .teaser b {
+    color: var(--gm-yellow) !important;
+  }
+
+  span.nameBlock span.name {
+    color: var(--gm-green) !important;
+  }
+
+  span.nameBlock span.postertrip {
+    color: var(--gm-aqua) !important;
+  }
+
+  span.nameBlock.capcodeMod span.name,
+  span.nameBlock.capcodeMod span.capcode {
+    color: var(--gm-purple) !important;
+  }
+
+  span.nameBlock.capcodeAdmin span.name,
+  span.nameBlock.capcodeAdmin span.capcode {
+    color: var(--gm-red) !important;
+  }
+
+  span.nameBlock.capcodeDeveloper span.name,
+  span.nameBlock.capcodeDeveloper span.capcode {
+    color: var(--gm-blue) !important;
+  }
+
+  .dateTime,
+  .postNum,
+  .postNum a {
+    color: var(--gm-grey2) !important;
+  }
+
+  .postNum a:hover {
+    color: var(--gm-green) !important;
+  }
+
+  .fileText {
+    color: var(--gm-grey2) !important;
+  }
+
+  .fileText a {
+    color: var(--gm-green) !important;
+  }
+
+  .summary,
+  .abbr,
+  .omittedposts {
+    color: var(--gm-grey1) !important;
+  }
+
+  /* Greentext, Quotelinks & Deadlinks */
+  span.quote {
+    color: var(--gm-green) !important;
+  }
+
+  a.quotelink {
+    color: var(--gm-aqua) !important;
+  }
+
+  a.quotelink:hover {
+    color: var(--gm-fg1) !important;
+  }
+
+  span.deadlink,
+  .deadlink {
+    color: var(--gm-grey0) !important;
+    text-decoration: line-through !important;
+  }
+
+  .backlink a,
+  .backlink span a {
+    color: var(--gm-grey1) !important;
+  }
+
+  .backlink a:hover,
+  .backlink span a:hover {
+    color: var(--gm-green) !important;
+  }
+
+  /* Spoilers (Hidden Until Hover, Safe Contrast) */
+  s,
+  s a:not(:hover),
+  .spoiler,
+  .spoiler a:not(:hover) {
+    background-color: var(--gm-bg-dim) !important;
+    color: var(--gm-bg-dim) !important;
+    text-decoration: none !important;
+  }
+
+  s:hover,
+  .spoiler:hover {
+    background-color: var(--gm-bg2) !important;
+    color: var(--gm-fg0) !important;
+  }
+
+  s:hover a,
+  .spoiler:hover a {
+    color: var(--gm-green) !important;
+  }
+
+  /* Code Blocks (/g/ prettyprint) */
+  pre.prettyprint {
+    background-color: var(--gm-bg-dim) !important;
+    border: 1px solid var(--gm-bg3) !important;
+    color: var(--gm-fg0) !important;
+    padding: 6px 8px !important;
+  }
+  .prettyprint .pln { color: var(--gm-fg0) !important; }
+  .prettyprint .str { color: var(--gm-green) !important; }
+  .prettyprint .kwd { color: var(--gm-red) !important; }
+  .prettyprint .com { color: var(--gm-grey1) !important; }
+  .prettyprint .typ { color: var(--gm-yellow) !important; }
+  .prettyprint .lit { color: var(--gm-purple) !important; }
+  .prettyprint .pun { color: var(--gm-grey2) !important; }
+  .prettyprint .tag { color: var(--gm-orange) !important; }
+  .prettyprint .atn { color: var(--gm-aqua) !important; }
+  .prettyprint .atv { color: var(--gm-green) !important; }
+
+  /* Pagination & Controls */
+  div.pagelist {
+    background-color: var(--gm-bg1) !important;
+    border: 1px solid var(--gm-bg3) !important;
+    color: var(--gm-grey2) !important;
+  }
+
+  div.pagelist strong {
+    color: var(--gm-green) !important;
+  }
+
+  div.navLinks,
+  .navLinksBot {
+    color: var(--gm-grey1) !important;
+  }
+
+  /* Catalog */
+  body.is_catalog #ctrl,
+  body.is_catalog .ctrl-wrap {
+    color: var(--gm-grey2) !important;
+  }
+
+  body.is_catalog .thread .meta {
+    color: var(--gm-grey2) !important;
+  }
+
+  body.is_catalog .thread .teaser {
+    color: var(--gm-fg0) !important;
+  }
+
+  body.is_catalog .thumb {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45) !important;
+  }
+
+  /* Archive & Flash Tables */
+  table.flashListing tr:nth-of-type(odd),
+  #arc-list tr:nth-of-type(odd) {
+    background-color: var(--gm-bg0) !important;
+  }
+
+  table.flashListing tr:nth-of-type(even),
+  #arc-list tr:nth-of-type(even) {
+    background-color: var(--gm-bg1) !important;
+  }
+
+  table.flashListing .postblock,
+  #arc-list thead td {
+    background-color: var(--gm-bg2) !important;
+    color: var(--gm-fg1) !important;
+    border-color: var(--gm-bg3) !important;
+  }
+
+  /* Native 4chan Panels, Quick Reply, Hover Preview & Menus */
+  .extPanel,
+  .UIPanel .extPanel,
+  div#quickReply,
+  div#quote-preview,
+  div#threadWatcher,
+  div#settingsMenu,
+  div.dd-menu ul {
+    background-color: var(--gm-bg1) !important;
+    border: 1px solid var(--gm-bg3) !important;
+    color: var(--gm-fg0) !important;
+  }
+
+  div#quote-preview {
+    border-color: var(--gm-green) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5) !important;
+  }
+
+  div.panelHeader,
+  div#qrHeader {
+    background-color: var(--gm-bg2) !important;
+    border-bottom: 1px solid var(--gm-bg3) !important;
+    color: var(--gm-fg1) !important;
+  }
+
+  div.dd-menu li {
+    background-color: var(--gm-bg1) !important;
+    border-color: var(--gm-bg3) !important;
+    color: var(--gm-fg0) !important;
+  }
+
+  div.dd-menu li:hover {
+    background-color: var(--gm-bg2) !important;
+    color: var(--gm-green) !important;
+  }
+
+  /* 4chan X Support */
+  #header-bar {
+    background-color: rgba(40, 40, 40, 0.96) !important;
+    border-bottom: 1px solid var(--gm-bg3) !important;
+    color: var(--gm-fg0) !important;
+  }
+
+  #header-bar a {
+    color: var(--gm-fg0) !important;
+  }
+
+  #header-bar a:hover,
+  #header-bar a.current {
+    color: var(--gm-green) !important;
+  }
+
+  .dialog,
+  #qr.dialog,
+  #thread-watcher.dialog,
+  #fourchanx-settings.dialog,
+  #menu.dialog,
+  #qp .postContainer {
+    background-color: var(--gm-bg1) !important;
+    border: 1px solid var(--gm-bg3) !important;
+    color: var(--gm-fg0) !important;
+  }
+
+  #qp {
+    border: 1px solid var(--gm-green) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55) !important;
+  }
+
+  #qr .move,
+  #thread-watcher .move,
+  #fourchanx-settings nav {
+    background-color: var(--gm-bg2) !important;
+    border-bottom: 1px solid var(--gm-bg3) !important;
+    color: var(--gm-fg1) !important;
+  }
+
+  #menu .entry.focused,
+  #menu .entry:hover {
+    background-color: var(--gm-bg2) !important;
+    color: var(--gm-green) !important;
+  }
+
+  .notification {
+    background-color: var(--gm-bg2) !important;
+    border: 1px solid var(--gm-bg4) !important;
+    color: var(--gm-fg0) !important;
+  }
+
+  /* Homepage (www.4chan.org) */
+  .box-outer {
+    background-color: var(--gm-bg1) !important;
+    border: 1px solid var(--gm-bg3) !important;
+    color: var(--gm-fg0) !important;
+  }
+
+  .boxbar {
+    background-color: var(--gm-bg2) !important;
+    border-bottom: 1px solid var(--gm-bg3) !important;
+    color: var(--gm-green) !important;
+  }
+
+  .boxcontent {
+    background-color: var(--gm-bg1) !important;
+    color: var(--gm-fg0) !important;
+  }
+
+  #ft ul li {
+    background-color: var(--gm-bg1) !important;
+    border-color: var(--gm-bg3) !important;
+  }
+
+  #ft ul li a {
+    color: var(--gm-fg0) !important;
+  }
+
+  #ft ul li a:hover {
+    color: var(--gm-green) !important;
+  }
+
+  #copyright {
+    color: var(--gm-grey1) !important;
+  }
+
+  /* Protect Native CAPTCHA Image Pixels */
+  #t-bg,
+  #t-fg {
+    filter: none !important;
+  }
+}
